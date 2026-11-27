@@ -17,19 +17,34 @@
                         <h4 class="mb-0">Tambah Data Dosen</h4>
                     </div>
                     <div class="card-body">
-                        <form action="{{ route('dosen.store') }}" method="POST">
+                        <form action="{{ route('dosen.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
-                            
+
                             <!-- Input NIK -->
                             <div class="mb-3">
                                 <label for="nik" class="form-label">NIK</label>
-                                <input type="text" class="form-control" id="nik" name="nik" maxlength="7" placeholder="Masukkan 7 digit NIK" required>
+                                <input type="text" class="form-control @error('nik') is-invalid @enderror" id="nik" name="nik" maxlength="7" value="{{ old('nik') }}" placeholder="Masukkan 7 digit NIK" required>
+                                @error('nik')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
 
                             <!-- Input Nama Dosen -->
                             <div class="mb-3">
                                 <label for="namaDosen" class="form-label">Nama Dosen</label>
-                                <input type="text" class="form-control" id="namaDosen" name="namaDosen" maxlength="35" placeholder="Masukkan nama lengkap beserta gelar" required>
+                                <input type="text" class="form-control @error('namaDosen') is-invalid @enderror" id="namaDosen" name="namaDosen" maxlength="35" value="{{ old('namaDosen') }}" placeholder="Masukkan nama lengkap beserta gelar" required>
+                                @error('namaDosen')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Input Foto -->
+                            <div class="mb-3">
+                                <label for="foto" class="form-label">Foto Dosen</label>
+                                <input type="file" class="form-control @error('foto') is-invalid @enderror" id="foto" name="foto" accept="image/*">
+                                @error('foto')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
 
                             <!-- Tombol Aksi -->

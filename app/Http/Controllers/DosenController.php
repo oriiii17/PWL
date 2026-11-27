@@ -30,20 +30,30 @@ class DosenController extends Controller
      */
     public function store(Request $request)
     {
-        //
-        $requestt->validate([
-            'nik' => 'required|string|digit:7|unique:dosens,nik',
-            'namaDosen' => 'required'],[
-                'nik.required' => 'NIK Wajib di Isi',
-                'nim.numeric' => 'NIK Harus Berupa Angka',
-                'nim.digits' => 'NIM Wajib 7 Digits',
-                'nim.unique' => 'NIM Sudah Terdaftar',
-                'namaDosen' => 'Nama Dosen Wajib di Isi'
+        $validated = $request->validate([
+            'nik' => 'required|string|digits:7|unique:dosens,nik',
+            'namaDosen' => 'required|string|max:35',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ], [
+            'nik.required' => 'NIK wajib diisi',
+            'nik.digits' => 'NIK wajib 7 digit',
+            'nik.unique' => 'NIK sudah terdaftar',
+            'namaDosen.required' => 'Nama dosen wajib diisi',
+            'foto.image' => 'File harus berupa gambar',
+            'foto.mimes' => 'Format foto harus jpg, jpeg, atau png',
+            'foto.max' => 'Ukuran foto maksimal 2MB',
         ]);
 
-        Dosen::create($request->all());
+        if ($request->hasFile('foto')) {
+            $file = $request->file('foto');
+            $namaFile = time() . '-' . $file->getClientOriginalName();
+            $file->move(public_path('foto_dosen'), $namaFile);
+            $validated['foto'] = $namaFile;
+        }
 
-        return redirect()->route('dosen.index')->with('success','Data Berhasil di Simpan!');
+        Dosen::create($validated);
+
+        return redirect()->route('dosen.index')->with('success', 'Data berhasil disimpan!');
     }
 
     /**
@@ -51,8 +61,7 @@ class DosenController extends Controller
      */
     public function show(Dosen $dosen)
     {
-        //
-        return view('dosen.edit');
+        return redirect()->route('dosen.edit', $dosen);
     }
 
     /**
@@ -60,7 +69,7 @@ class DosenController extends Controller
      */
     public function edit(Dosen $dosen)
     {
-        //
+        return view('Dosen.edit', compact('dosen'));
     }
 
     /**
@@ -68,7 +77,33 @@ class DosenController extends Controller
      */
     public function update(Request $request, Dosen $dosen)
     {
-        //
+        $validated = $request->validate([
+            'nik' => 'required|string|digits:7|unique:dosens,nik,' . $dosen->nik . ',nik',
+            'namaDosen' => 'required|string|max:35',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ], [
+            'nik.required' => 'NIK wajib diisi',
+            'nik.digits' => 'NIK wajib 7 digit',
+            'nik.unique' => 'NIK sudah terdaftar',
+            'namaDosen.required' => 'Nama dosen wajib diisi',
+            'foto.image' => 'File harus berupa gambar',
+            'foto.mimes' => 'Format foto harus jpg, jpeg, atau png',
+            'foto.max' => 'Ukuran foto maksimal 2MB',
+        ]);
+
+        if ($request->hasFile('foto')) {
+            if ($dosen->foto && file_exists(public_path('foto_dosen/' . $dosen->foto))) {
+                unlink(public_path('foto_dosen/' . $dosen->foto));
+            }
+            $file = $request->file('foto');
+            $namaFile = time() . '-' . $file->getClientOriginalName();
+            $file->move(public_path('foto_dosen'), $namaFile);
+            $validated['foto'] = $namaFile;
+        }
+
+        $dosen->update($validated);
+
+        return redirect()->route('dosen.index')->with('success', 'Data berhasil diperbarui!');
     }
 
     /**

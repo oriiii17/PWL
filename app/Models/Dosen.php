@@ -16,6 +16,7 @@ class Dosen extends Model
     protected $fillable = [
         'nik',
         'namaDosen',
+        'foto'
     ];
 
     //relasi ke jadwal
