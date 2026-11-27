@@ -1,8 +1,9 @@
 <?php
 
+use App\Http\Controllers\DosenController;
+use App\Http\Controllers\FrontendDosenController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegistrasiController;
-use App\Http\Controllers\DosenController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,6 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::resource('dosen', DosenController::class); //CRUD untuk dosen
+Route::get('/caridosen', [FrontendDosenController::class, 'cari'])->name('dosen.cari');
+Route::get('/caridosen/{nik}', [FrontendDosenController::class, 'aksicari'])->name('dosen.aksicari');
+// Route::resource('dosen', DosenController::class); //CRUD untuk dosen
 
 require __DIR__.'/auth.php';

@@ -30,6 +30,7 @@
               <tr>
                 <th>NIK</th>
                 <th>Nama Dosen</th>
+                <th>Foto</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -39,7 +40,14 @@
                     <td>{{ $d->nik }}</td>
                     <td>{{ $d->namaDosen }}</td>
                     <td>
-                        <a href="{{ route('dosen.edit', $d->nik) }}" class="btn-solid theme-success">EDIT</a>
+                      @if($d->foto)
+                        <img src="{{ asset('foto_dosen/'.$d->foto) }}" alt="{{ $d->namaDosen }}" width="50" height="50" style="object-fit: cover" class="rounded">
+                      @else
+                        <img src="https://www.dreamstime.com/no-image-icon-vector-available-picture-symbol-isolated-white-background-suitable-user-interface-element-image205805243" alt="No image" width="50" height="50" style="object-fit: cover" class="rounded">
+                      @endif
+                    </td>
+                    <td>
+                        <a href="{{ route('dosen.edit', $d->nik) }}" class="btn btn-sm btn-warning">Edit</a>
                     </td>
                 </tr>
               @endforeach

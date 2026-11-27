@@ -43,7 +43,7 @@
                                 <label for="foto" class="form-label">Foto Dosen</label>
                                 <input type="file" class="form-control @error('foto') is-invalid @enderror" id="foto" name="foto" accept="image/*">
                                 @error('foto')
-                                    <div class="invalid-feedback">{{ $message }}</div>
+                                    <div href=https://www.dreamstime.com/no-image-icon-vector-available-picture-symbol-isolated-white-background-suitable-user-interface-element-image205805243>{{ $message }}</div>
                                 @enderror
                             </div>
 

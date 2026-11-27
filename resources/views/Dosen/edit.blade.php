@@ -37,11 +37,9 @@
 
                             <div class="mb-3">
                                 <label for="foto" class="form-label">Foto Dosen</label>
-                                @if ($dosen->foto)
-                                    <div class="mb-2">
-                                        <img src="{{ asset('foto_dosen/' . $dosen->foto) }}" alt="Foto {{ $dosen->namaDosen }}" style="max-width: 120px;" class="img-thumbnail">
-                                    </div>
-                                @endif
+                                <div class="mb-2">
+                                    <img src="{{ $dosen->foto ? asset('foto_dosen/' . $dosen->foto) : 'https://www.dreamstime.com/no-image-icon-vector-available-picture-symbol-isolated-white-background-suitable-user-interface-element-image205805243' }}" alt="Foto {{ $dosen->namaDosen }}" style="max-width: 120px;" class="img-thumbnail">
+                                </div>
                                 <input type="file" class="form-control @error('foto') is-invalid @enderror" id="foto" name="foto" accept="image/*">
                                 @error('foto')
                                     <div class="invalid-feedback">{{ $message }}</div>

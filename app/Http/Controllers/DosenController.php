@@ -47,11 +47,17 @@ class DosenController extends Controller
         if ($request->hasFile('foto')) {
             $file = $request->file('foto');
             $namaFile = time() . '-' . $file->getClientOriginalName();
+            // Perintah untuk meyimpan file foto ke direktori/folder
             $file->move(public_path('foto_dosen'), $namaFile);
             $validated['foto'] = $namaFile;
         }
 
-        Dosen::create($validated);
+        //Dosen::create($request->a;;())
+        Dosen::create([
+            'nik' => $request->nik,
+            'namaDosen' => $request->namaDosen,
+            'foto' => $namaFile
+        ]);
 
         return redirect()->route('dosen.index')->with('success', 'Data berhasil disimpan!');
     }
