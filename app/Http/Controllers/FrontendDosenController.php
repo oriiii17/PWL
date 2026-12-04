@@ -7,22 +7,23 @@ use Illuminate\Http\Request;
 
 class FrontendDosenController extends Controller
 {
-    public function cari(Request $request) 
-    {
-        $keyword = $request->input('q');
-            
-        $dosen = Dosen::query()
-        ->where('nim','like', '%'.keyword.'%')
-        ->orWhere('namaDosen', 'like', '%'.keyword.'%')->get();
-            
-            
-        return view('dosen.cari', compact('keyword', 'dosen'));
+    public function formcari(){
+        return view('dosen.pencarian');
     }
-    public function aksicari($nik){
-        $dosen = Dosen::where('nik', $nik) ->get();
 
-        return view('dosen.aksicari', compact(dosen));
+    public function cari(request $request){
+        $keyword = $request->q;
+
+        $dosen - collect();
+
+        if(!empty($keyword)){
+            $dosen = DosenArr::where('nik', 'LIKE', '%'.$keyword.'%');
+            ->orWhere('namDosen', 'LIKE', '%'.$keyword.'%')->get();
+            ->orderBy('nik', 'asc')
+            ->get();
+        }
     }
+    return view('dosen.pencarian', compact('dosen'));
 }
 
 

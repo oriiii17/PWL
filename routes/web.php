@@ -24,8 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/caridosen', [FrontendDosenController::class, 'cari'])->name('dosen.cari');
-Route::get('/caridosen/{nik}', [FrontendDosenController::class, 'aksicari'])->name('dosen.aksicari');
+Route::get('/formcari', [FrontendDosenController::class, 'formcari'])->name('dosen.formcari');
+Route::get('/cari', [FrontendDosenController::class, 'cari'])->name('dosen.cari');
 // Route::resource('dosen', DosenController::class); //CRUD untuk dosen
 
 require __DIR__.'/auth.php';
