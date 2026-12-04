@@ -28,7 +28,7 @@ class FrontendDosenController extends Controller
             ->orderBy('nik', 'asc')
             ->get();
 
-        return view('Dosen.pencari', compact('dosen', 'keyword'));
+        return view('dosen.pencarian', compact('dosen', 'keyword'));
     }
 }
 
